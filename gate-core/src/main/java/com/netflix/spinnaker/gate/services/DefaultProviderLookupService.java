@@ -61,6 +61,13 @@ public class DefaultProviderLookupService implements ProviderLookupService, Acco
     for (var account : accounts) {
       Map<String, Collection<String>> permissions = account.getPermissions();
       Collection<String> requiredGroupMembership = account.getRequiredGroupMembership();
+
+      // Log discovered account name and its permissions
+      log.info(
+          "defaultProviderLookupService: loadAccounts: found account {} with permissions {}",
+          account.getName(),
+          account.getPermissions());
+
       if (permissions != null) {
         for (var entry : permissions.entrySet()) {
           entry.setValue(toLowerCase(entry.getValue()).collect(Collectors.toList()));
