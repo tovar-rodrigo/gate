@@ -47,6 +47,9 @@ public class DefaultProviderLookupService implements ProviderLookupService, Acco
   void refreshCache() {
     try {
       accountsCache = loadAccounts();
+      log.info("successful cache refresh")
+      String head = "[" + Thread.currentThread().getName() + "] DefaultProviderLookupService.loadAccounts(): ";
+      System.out.println(head + "refreshed accounts cache: " + accountsCache);
     } catch (Exception e) {
       log.error("Unable to refresh account details cache", e);
     }
