@@ -46,7 +46,7 @@ public class DefaultProviderLookupService implements ProviderLookupService, Acco
   @Scheduled(fixedDelay = 30, timeUnit = TimeUnit.SECONDS)
   void refreshCache() {
     try {
-      System.out.println("accountsCache before refresh attempt: ",accountsCache);
+      System.out.println("accountsCache before refresh attempt: " + accountsCache);
       accountsCache = loadAccounts();
       log.info("successful cache refresh");
       System.out.println("refreshed accounts cache: " + accountsCache);
